@@ -31,8 +31,28 @@ class TextNormalization:
                 self.data = emoji.demojize(self.data)
             else:
                 print('Invalid option')
-        except exception as e:
+        except Exception as e:
             print(f'Error: {e}')
     def correct_spelling(self)->str:
         from textblob import TextBlob
         self.data = str(TextBlob(self.data).correct())
+    def remove_punctuations(self)->str:
+        import string,re
+        punc = string.punctuation
+        self.data=re.sub(f'[{punc}]','',self.data)
+    def remove_Whitespace(self)->str:
+        self.data =re.sub(r'\s+',' ',self.data)
+    def remove_duplicate_contents(self)->str:
+        data = []
+        for sentence in self.data.split('\n'):
+            sentence = sentence.strip()
+            if sentence and sentence not in data:
+                data.append(sentence)
+
+        self.data = '\n'.join(data)
+    def tokenize(self)->str:
+        pass
+
+
+        
+        
